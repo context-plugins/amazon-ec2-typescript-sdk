@@ -1,0 +1,28 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+
+export type DeleteIpamResourceDiscoveryRequest = {
+  /**
+   * A check for whether you have the required permissions for the action without actually making
+   * the request and provides an error response. If you have the required permissions, the error
+   * response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+   */
+  dryRun?: boolean;
+  /** The IPAM resource discovery ID. */
+  ipamResourceDiscoveryId: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const deleteIpamResourceDiscoveryRequestSchema: Schema<DeleteIpamResourceDiscoveryRequest> =
+  s.object<DeleteIpamResourceDiscoveryRequest>(
+    {
+      dryRun: s.optional(s.boolean()),
+      ipamResourceDiscoveryId: s.string(),
+      _keysMap: {
+        dryRun: "DryRun",
+        ipamResourceDiscoveryId: "IpamResourceDiscoveryId",
+      },
+    },
+    { additionalProperties: s.json() },
+  );

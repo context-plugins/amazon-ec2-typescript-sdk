@@ -1,0 +1,54 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import {
+  instanceSecondaryInterfacePrivateIpAddressRequestSchema,
+  type InstanceSecondaryInterfacePrivateIpAddressRequest,
+} from "./instance-secondary-interface-private-ip-address-request.js";
+import { interfaceTypeSchema, type InterfaceType } from "./interface-type.js";
+
+export type InstanceSecondaryInterfaceSpecificationRequest = {
+  /**
+   * Indicates whether the secondary interface is deleted when the instance is terminated. The only
+   * supported value for this field is true.
+   */
+  deleteOnTermination?: boolean;
+  /** The device index for the secondary interface attachment. */
+  deviceIndex?: number;
+  /** The private IPv4 addresses to assign to the secondary interface. */
+  privateIpAddresses?: InstanceSecondaryInterfacePrivateIpAddressRequest[];
+  /** The number of private IPv4 addresses to assign to the secondary interface. */
+  privateIpAddressCount?: number;
+  /** The ID of the secondary subnet. */
+  secondarySubnetId?: string;
+  /** The type of secondary interface. */
+  interfaceType?: InterfaceType;
+  /** The index of the network card. The network card must support secondary interfaces. */
+  networkCardIndex?: number;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const instanceSecondaryInterfaceSpecificationRequestSchema: Schema<InstanceSecondaryInterfaceSpecificationRequest> =
+  s.object<InstanceSecondaryInterfaceSpecificationRequest>(
+    {
+      deleteOnTermination: s.optional(s.boolean()),
+      deviceIndex: s.optional(s.int()),
+      privateIpAddresses: s.optional(
+        s.array(s.lazy(() => instanceSecondaryInterfacePrivateIpAddressRequestSchema)),
+      ),
+      privateIpAddressCount: s.optional(s.int()),
+      secondarySubnetId: s.optional(s.string()),
+      interfaceType: s.optional(s.lazy(() => interfaceTypeSchema)),
+      networkCardIndex: s.optional(s.int()),
+      _keysMap: {
+        deleteOnTermination: "DeleteOnTermination",
+        deviceIndex: "DeviceIndex",
+        privateIpAddresses: "PrivateIpAddresses",
+        privateIpAddressCount: "PrivateIpAddressCount",
+        secondarySubnetId: "SecondarySubnetId",
+        interfaceType: "InterfaceType",
+        networkCardIndex: "NetworkCardIndex",
+      },
+    },
+    { additionalProperties: s.json() },
+  );

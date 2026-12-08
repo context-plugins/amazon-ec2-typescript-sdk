@@ -1,0 +1,20 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { routeServerPropagationSchema, type RouteServerPropagation } from "./route-server-propagation.js";
+
+export type DisableRouteServerPropagationResult = {
+  routeServerPropagation?: RouteServerPropagation;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const disableRouteServerPropagationResultSchema: Schema<DisableRouteServerPropagationResult> =
+  s.object<DisableRouteServerPropagationResult>(
+    {
+      routeServerPropagation: s.optional(s.lazy(() => routeServerPropagationSchema)),
+      _keysMap: {
+        routeServerPropagation: "RouteServerPropagation",
+      },
+    },
+    { additionalProperties: s.json() },
+  );

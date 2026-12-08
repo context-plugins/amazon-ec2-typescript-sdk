@@ -1,0 +1,28 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { imageRecycleBinInfoSchema, type ImageRecycleBinInfo } from "./image-recycle-bin-info.js";
+
+export type ListImagesInRecycleBinResult = {
+  /** Information about the AMIs. */
+  images?: ImageRecycleBinInfo[];
+  /**
+   * The token to include in another request to get the next page of items. This value is null when
+   * there are no more items to return.
+   */
+  nextToken?: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const listImagesInRecycleBinResultSchema: Schema<ListImagesInRecycleBinResult> =
+  s.object<ListImagesInRecycleBinResult>(
+    {
+      images: s.optional(s.array(s.lazy(() => imageRecycleBinInfoSchema))),
+      nextToken: s.optional(s.string()),
+      _keysMap: {
+        images: "Images",
+        nextToken: "NextToken",
+      },
+    },
+    { additionalProperties: s.json() },
+  );

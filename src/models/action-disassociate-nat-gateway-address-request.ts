@@ -1,0 +1,47 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+
+export type ActionDisassociateNatGatewayAddressRequest = {
+  /** @default "DisassociateNatGatewayAddress" */
+  action?: "DisassociateNatGatewayAddress";
+  /** @default "2016-11-15" */
+  version?: "2016-11-15";
+  /** The ID of the NAT gateway. */
+  natGatewayId: string;
+  /** The association IDs of EIPs that have been associated with the NAT gateway. */
+  associationIds: string[];
+  /**
+   * The maximum amount of time to wait (in seconds) before forcibly releasing the IP addresses if
+   * connections are still in progress. Default value is 350 seconds.
+   */
+  maxDrainDurationSeconds?: number;
+  /**
+   * Checks whether you have the required permissions for the action, without actually making the
+   * request, and provides an error response. If you have the required permissions, the error
+   * response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+   */
+  dryRun?: boolean;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const actionDisassociateNatGatewayAddressRequestSchema: Schema<ActionDisassociateNatGatewayAddressRequest> =
+  s.object<ActionDisassociateNatGatewayAddressRequest>(
+    {
+      action: s.defaulted(s.literal("DisassociateNatGatewayAddress"), "DisassociateNatGatewayAddress"),
+      version: s.defaulted(s.literal("2016-11-15"), "2016-11-15"),
+      natGatewayId: s.string(),
+      associationIds: s.array(s.string()),
+      maxDrainDurationSeconds: s.optional(s.int()),
+      dryRun: s.optional(s.boolean()),
+      _keysMap: {
+        action: "Action",
+        version: "Version",
+        natGatewayId: "NatGatewayId",
+        associationIds: "AssociationIds",
+        maxDrainDurationSeconds: "MaxDrainDurationSeconds",
+        dryRun: "DryRun",
+      },
+    },
+    { additionalProperties: s.json() },
+  );

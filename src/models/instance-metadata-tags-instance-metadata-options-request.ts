@@ -1,0 +1,20 @@
+import * as s from "../core/validation/index.js";
+import type { EnumSchema } from "../core/validation/schema.js";
+
+/**
+ * Set to enabled to allow access to instance tags from the instance metadata. Set to disabled to
+ * turn off access to instance tags from the instance metadata. For more information, see View tags
+ * for your EC2 instances using instance metadata. Default: disabled
+ */
+export const InstanceMetadataTagsInstanceMetadataOptionsRequest = {
+  Disabled: "disabled",
+  Enabled: "enabled",
+} as const;
+export type InstanceMetadataTagsInstanceMetadataOptionsRequest =
+  | (typeof InstanceMetadataTagsInstanceMetadataOptionsRequest)[keyof typeof InstanceMetadataTagsInstanceMetadataOptionsRequest]
+  | (string & {});
+
+export const instanceMetadataTagsInstanceMetadataOptionsRequestSchema: EnumSchema<InstanceMetadataTagsInstanceMetadataOptionsRequest> =
+  s.enumOf<InstanceMetadataTagsInstanceMetadataOptionsRequest>(
+    InstanceMetadataTagsInstanceMetadataOptionsRequest,
+  );

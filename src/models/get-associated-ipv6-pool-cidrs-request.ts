@@ -1,0 +1,39 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+
+export type GetAssociatedIpv6PoolCidrsRequest = {
+  /** The ID of the IPv6 address pool. */
+  poolId: string;
+  /** The token for the next page of results. */
+  nextToken?: string;
+  /**
+   * The maximum number of results to return with a single call. To retrieve the remaining results,
+   * make another call with the returned nextToken value.
+   */
+  maxResults?: number;
+  /**
+   * Checks whether you have the required permissions for the action, without actually making the
+   * request, and provides an error response. If you have the required permissions, the error
+   * response is DryRunOperation. Otherwise, it is UnauthorizedOperation.
+   */
+  dryRun?: boolean;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const getAssociatedIpv6PoolCidrsRequestSchema: Schema<GetAssociatedIpv6PoolCidrsRequest> =
+  s.object<GetAssociatedIpv6PoolCidrsRequest>(
+    {
+      poolId: s.string(),
+      nextToken: s.optional(s.string()),
+      maxResults: s.optional(s.int()),
+      dryRun: s.optional(s.boolean()),
+      _keysMap: {
+        poolId: "PoolId",
+        nextToken: "NextToken",
+        maxResults: "MaxResults",
+        dryRun: "DryRun",
+      },
+    },
+    { additionalProperties: s.json() },
+  );
